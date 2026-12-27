@@ -3,38 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Venture database demo</title>
-  <style>
-    body { font-family: Arial, Helvetica, sans-serif; color: #1a1a1a; background: #fff; line-height: 1.5; margin: 0; }
-    main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
-    h1 { margin: 0 0 8px; }
-    h2 { margin: 40px 0 8px; font-size: 1.3em; }
-    a { color: #0b5cad; }
-    .note { color: #555; }
-    button { font: inherit; padding: 8px 14px; border: 1px solid #0b5cad; border-radius: 4px; background: #fff; color: #0b5cad; cursor: pointer; }
-    button.main { background: #0b5cad; color: #fff; }
-    button:disabled { opacity: 0.5; cursor: default; }
-    textarea, select { font: 14px Consolas, Menlo, monospace; width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #999; border-radius: 4px; }
-    select { margin: 8px 0; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-    .counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
-    .counts div { border: 1px solid #bbb; border-radius: 4px; padding: 8px 16px; min-width: 90px; }
-    .counts b { display: block; font-size: 1.6em; }
-    .table { overflow-x: auto; margin: 8px 0 20px; }
-    table { border-collapse: collapse; width: 100%; font-size: 14px; }
-    th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; white-space: nowrap; }
-    th { background: #f3f3f3; }
-    .error { color: #b00020; white-space: pre-wrap; }
-  </style>
+  <title>Venture database demo | Matthew Salud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<main>
-  <h1>Venture database demo</h1>
-  <p>Startup records from different sources often disagree. This pipeline merges the duplicates and sends conflicts to a review queue instead of overwriting data.</p>
-  <p class="note">Independent portfolio project by Matthew Salud. All companies and records are fictional.
-    <a href="https://github.com/MW4-Salud/venture-database-demo">View the code</a></p>
-  <p id="status" role="status">Loading Python. The first visit can take several seconds.</p>
+<body style="--c: var(--blue)">
+<canvas id="trail" aria-hidden="true"></canvas>
+<header class="wrap">
+  <div class="top">
+    <a href="https://mw4-salud.github.io/portfolio/"><b>matthew salud</b></a>
+    <nav>
+      <a href="https://mw4-salud.github.io/portfolio/">Portfolio</a>
+      <a href="https://github.com/MW4-Salud/venture-database-demo">Code</a>
+      <a href="https://mw4-salud.github.io/pdf-extraction-demo/">PDF demo</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <h1>Venture database demo</h1>
+    <svg class="underline" viewBox="0 0 420 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C90 4 200 6 300 9 S400 12 416 6" stroke="var(--c)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    <p class="tag">Independent portfolio project. All companies and records are fictional.</p>
+    <p class="lead">Startup records from different sources often disagree. This pipeline merges the duplicates and sends conflicts to a review queue instead of overwriting data.</p>
+    <p id="status" role="status">Loading Python. The first visit can take several seconds.</p>
+  </div>
+</header>
 
+<main>
+<section class="step"><div class="wrap">
   <h2>1. Source records</h2>
   <p>Edit any value, or run the sample as it is. Run it twice and the second run skips every record that is already loaded.</p>
   <textarea id="csv" rows="10" spellcheck="false" wrap="off" aria-label="Source records as CSV"></textarea>
@@ -44,25 +39,42 @@
   </div>
   <p id="error" class="error" role="alert"></p>
   <div id="counts" class="counts"></div>
+</div></section>
 
+<section class="step"><div class="wrap">
   <h2>2. Companies</h2>
   <p>One row per company, matched on the cleaned-up domain.</p>
   <div id="companies" class="table"></div>
+</div></section>
 
+<section class="step"><div class="wrap">
   <h2>3. Review queue</h2>
   <p>Conflicts and records with confidence below 0.80. A person decides what happens to these.</p>
   <div id="review" class="table"></div>
+</div></section>
 
+<section class="step"><div class="wrap">
   <h2>4. Query the database</h2>
   <select id="examples" aria-label="Example queries"></select>
   <textarea id="sql" rows="6" spellcheck="false" aria-label="SQL query"></textarea>
-  <div class="row"><button id="query" disabled>Run query</button></div>
+  <div class="row"><button class="main" id="query" disabled>Run query</button></div>
   <p id="sql-error" class="error" role="alert"></p>
   <div id="answer" class="table"></div>
-
-  <p class="note">This page runs the same <code>pipeline.py</code> and SQL files as the repository, using Python in your browser through Pyodide. It uses SQLite. The repository also supports PostgreSQL.</p>
+  <p class="small">This page runs the same <code>pipeline.py</code> and SQL files as the repository, using Python in your browser through Pyodide. It uses SQLite. The repository also supports PostgreSQL.</p>
+</div></section>
 </main>
 
+<footer>
+  <div class="wrap">
+    <h2>See how it works.</h2>
+    <div class="row">
+      <a class="btn" href="https://github.com/MW4-Salud/venture-database-demo">View the code</a>
+      <a class="btn" href="https://mw4-salud.github.io/portfolio/">Back to portfolio</a>
+    </div>
+  </div>
+</footer>
+
+<script src="trail.js"></script>
 <script type="module">
     const PYODIDE = "https://cdn.jsdelivr.net/npm/pyodide@314.0.3/";
     const byId = (id) => document.getElementById(id);
