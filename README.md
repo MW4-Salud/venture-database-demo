@@ -4,7 +4,7 @@ A small data pipeline that loads startup records from several sources into
 PostgreSQL or SQLite, merges duplicates, and sends conflicting data to a review
 queue instead of overwriting it.
 
-This is a simplified, independent project inspired by my experience building
+This is a simplified, independent portfolio project inspired by my experience building
 venture capital data infrastructure at Marvin Ventures. All companies and records
 are fictional. It does not contain Marvin Ventures' code, schema, data or workflow.
 
