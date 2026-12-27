@@ -1,0 +1,9 @@
+record_id,domain,source,name,sector,stage,confidence
+S001,aurora-demo.example,synthetic_catalog,Aurora Demo,Energy,Seed,0.95
+S002,WWW.AURORA-DEMO.EXAMPLE,synthetic_directory,Aurora Demo,Energy,Series A,0.92
+S003,harbor-demo.example,synthetic_catalog,Harbor Demo,Healthcare,Pre-seed,0.96
+S004,harbor-demo.example,synthetic_directory,Harbor Demo,Healthcare,Pre-seed,0.85
+S005,cedar-demo.example,synthetic_catalog,Cedar Demo,,Seed,0.90
+S006,cedar-demo.example,synthetic_directory,Cedar Demo,Software,Seed,0.91
+S007,maple-demo.example,synthetic_directory,Maple Demo,Fintech,Seed,0.55
+S008,aurora-demo.example,synthetic_notes,Aurora Demo,Fintech,Seed,0.60
