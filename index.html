@@ -4,230 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Venture database demo | Matthew Salud</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body style="--c: var(--blue)">
-<canvas id="trail" aria-hidden="true"></canvas>
-<header class="wrap">
-  <div class="top">
-    <a href="https://mw4-salud.github.io/portfolio/"><b>matthew salud</b></a>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><b>Venture Database</b><span>Portfolio demo</span></div>
     <nav>
-      <a href="https://mw4-salud.github.io/portfolio/">Portfolio</a>
-      <a href="https://github.com/MW4-Salud/venture-database-demo">Code</a>
-      <a href="https://mw4-salud.github.io/pdf-extraction-demo/">PDF demo</a>
+      <button class="on" data-view="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Overview</button>
+      <button data-view="companies"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h9v17M14 10h5v11M3 21h18M8 8h3M8 12h3M8 16h3"/></svg>Companies</button>
+      <button data-view="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 20h19zM12 10v4M12 17v.5"/></svg>Review queue<span class="badge" id="review-badge">0</span></button>
+      <button data-view="load"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M4 15v5h16v-5"/></svg>Load data</button>
+      <button data-view="sql"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12 18h7"/></svg>SQL</button>
     </nav>
-  </div>
-  <div class="hero">
-    <h1>Venture database demo</h1>
-    <svg class="underline" viewBox="0 0 420 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C90 4 200 6 300 9 S400 12 416 6" stroke="var(--c)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-    <p class="tag">Independent portfolio project. All companies and records are fictional.</p>
-    <p class="lead">Startup records from different sources often disagree. This pipeline merges the duplicates and sends conflicts to a review queue instead of overwriting data.</p>
-    <p id="status" role="status">Loading Python. The first visit can take several seconds.</p>
-  </div>
-</header>
-
-<main>
-<section class="step"><div class="wrap">
-  <h2>1. Source records</h2>
-  <p>Edit any value, or run the sample as it is. Run it twice and the second run skips every record that is already loaded.</p>
-  <textarea id="csv" rows="10" spellcheck="false" wrap="off" aria-label="Source records as CSV"></textarea>
-  <div class="row">
-    <button class="main" id="run" disabled>Run pipeline</button>
-    <button id="reset" disabled>Start over</button>
-  </div>
-  <p id="error" class="error" role="alert"></p>
-  <div id="counts" class="counts"></div>
-</div></section>
-
-<section class="step"><div class="wrap">
-  <h2>2. Companies</h2>
-  <p>One row per company, matched on the cleaned-up domain.</p>
-  <div id="companies" class="table"></div>
-</div></section>
-
-<section class="step"><div class="wrap">
-  <h2>3. Review queue</h2>
-  <p>Conflicts and records with confidence below 0.80. A person decides what happens to these.</p>
-  <div id="review" class="table"></div>
-</div></section>
-
-<section class="step"><div class="wrap">
-  <h2>4. Query the database</h2>
-  <select id="examples" aria-label="Example queries"></select>
-  <textarea id="sql" rows="6" spellcheck="false" aria-label="SQL query"></textarea>
-  <div class="row"><button class="main" id="query" disabled>Run query</button></div>
-  <p id="sql-error" class="error" role="alert"></p>
-  <div id="answer" class="table"></div>
-  <p class="small">This page runs the same <code>pipeline.py</code> and SQL files as the repository, using Python in your browser through Pyodide. It uses SQLite. The repository also supports PostgreSQL.</p>
-</div></section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <h2>See how it works.</h2>
-    <div class="row">
-      <a class="btn" href="https://github.com/MW4-Salud/venture-database-demo">View the code</a>
-      <a class="btn" href="https://mw4-salud.github.io/portfolio/">Back to portfolio</a>
+    <div class="links">
+      <a href="https://mw4-salud.github.io/portfolio/">Back to portfolio</a>
+      <a href="https://github.com/MW4-Salud/venture-database-demo">View the code</a>
+      <a href="https://mw4-salud.github.io/pdf-extraction-demo/">PDF demo</a>
     </div>
-  </div>
-</footer>
+  </aside>
 
-<script src="trail.js"></script>
-<script type="module">
-    const PYODIDE = "https://cdn.jsdelivr.net/npm/pyodide@314.0.3/";
-    const byId = (id) => document.getElementById(id);
+  <main>
+    <p class="notice" id="status" role="status">Loading Python. The first visit can take several seconds.</p>
 
-    // Build a table from column names and rows. textContent keeps the data as plain text.
-    function showTable(target, columns, rows) {
-      const box = byId(target);
-      box.textContent = "";
-      if (rows.length === 0) {
-        box.textContent = "No rows.";
-        return;
-      }
-      const table = document.createElement("table");
-      const header = table.createTHead().insertRow();
-      for (const name of columns) {
-        const cell = document.createElement("th");
-        cell.textContent = name;
-        header.append(cell);
-      }
-      const body = table.createTBody();
-      for (const row of rows) {
-        const line = body.insertRow();
-        for (const value of row) line.insertCell().textContent = value ?? "";
-      }
-      box.append(table);
-    }
+    <section class="view" id="overview">
+      <header class="head"><h1>Overview</h1><p class="mute">Companies, sources and open reviews</p></header>
+      <div class="kpis" id="numbers"></div>
+      <div class="body">
+        <div class="panel"><h2>Companies by stage</h2><p class="mute">One row per company after duplicates are merged</p><div class="chart" id="chart"></div></div>
+        <div class="panels">
+          <div class="panel"><h2>Sectors</h2><p class="mute">Number of companies</p><ul class="list" id="sectors"></ul></div>
+          <div class="panel"><h2>Records by source</h2><p class="mute">Every record that was loaded</p><ul class="list" id="sources"></ul></div>
+        </div>
+      </div>
+    </section>
 
-    function showCounts(counts) {
-      byId("counts").textContent = "";
-      for (const [name, number] of Object.entries(counts)) {
-        const box = document.createElement("div");
-        const value = document.createElement("b");
-        value.textContent = number;
-        box.append(value, name);
-        byId("counts").append(box);
-      }
-    }
+    <section class="view" id="companies" hidden>
+      <header class="head"><h1>Companies</h1><p class="mute" id="company-count"></p></header>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search name or domain" aria-label="Search companies">
+        <select id="sector" aria-label="Sector"></select>
+        <select id="stage" aria-label="Stage"></select>
+      </div>
+      <div class="split" id="split">
+        <div class="table" id="company-table"></div>
+        <aside class="detail" id="detail" aria-label="Company details" hidden></aside>
+      </div>
+    </section>
 
-    // Python errors are long. The last line has the useful message.
-    function shortError(error) {
-      return String(error.message || error).trim().split("\n").pop();
-    }
+    <section class="view" id="review" hidden>
+      <header class="head"><h1>Review queue</h1><p class="mute">The pipeline keeps the current value until a person decides</p></header>
+      <div class="filters" id="chips"></div>
+      <div class="body" id="cards"></div>
+    </section>
 
-    async function getFile(path) {
-      const response = await fetch(path);
-      if (!response.ok) throw new Error("Could not load " + path);
-      return new Uint8Array(await response.arrayBuffer());
-    }
+    <section class="view" id="load" hidden>
+      <header class="head"><h1>Load data</h1><p class="mute">Edit the records and run the pipeline</p></header>
+      <div class="body">
+        <p>Run it again without changes and every record is skipped, since it was already loaded. Choose Start over to empty the database first.</p>
+        <div class="row"><button class="btn main" id="run" disabled>Run pipeline</button><button class="btn" id="reset" disabled>Start over</button></div>
+        <p id="error" class="error" role="alert"></p>
+        <textarea id="csv" rows="16" spellcheck="false" wrap="off" aria-label="Source records as CSV"></textarea>
+        <h2 class="row">Result of the last run</h2>
+        <div class="kpis" id="counts"></div>
+      </div>
+    </section>
 
-    let python, sampleCsv;
-
-    // Python helpers for this page. The pipeline itself comes from pipeline.py.
-    const SETUP = `
-import json, sqlite3, sys
-sys.path.insert(0, "/demo")
-import pipeline
-
-def start_over():
-    global db
-    db = sqlite3.connect(":memory:")
-    db.execute("PRAGMA foreign_keys = ON")
-    pipeline.initialize(db)
-
-def run_pipeline(text):
-    with open("/demo/input.csv", "w", encoding="utf-8") as file:
-        file.write(text)
-    records = pipeline.read_records("/demo/input.csv")
-    with db:
-        return json.dumps(pipeline.ingest(db, records))
-
-def run_query(sql):
-    cursor = db.execute(sql)
-    columns = [column[0] for column in cursor.description or []]
-    return json.dumps({"columns": columns, "rows": cursor.fetchall()})
-
-start_over()
-`;
-
-    function query(sql) {
-      return JSON.parse(python.globals.get("run_query")(sql));
-    }
-
-    function showResults() {
-      const companies = query("SELECT domain, name, sector, stage FROM companies ORDER BY domain");
-      showTable("companies", companies.columns, companies.rows);
-      const review = query(`SELECT s.domain, s.source, r.field_name, r.current_value, r.proposed_value, r.reason
-        FROM review_queue r JOIN source_records s ON r.record_id = s.record_id ORDER BY s.domain, r.field_name`);
-      showTable("review", review.columns, review.rows);
-    }
-
-    function runPipeline() {
-      byId("error").textContent = "";
-      try {
-        showCounts(JSON.parse(python.globals.get("run_pipeline")(byId("csv").value)));
-        showResults();
-      } catch (error) {
-        byId("error").textContent = shortError(error);
-      }
-    }
-
-    function runQuery() {
-      byId("sql-error").textContent = "";
-      try {
-        const answer = query(byId("sql").value);
-        showTable("answer", answer.columns, answer.rows);
-      } catch (error) {
-        byId("answer").textContent = "";
-        byId("sql-error").textContent = shortError(error);
-      }
-    }
-
-    function startOver() {
-      python.globals.get("start_over")();
-      byId("csv").value = sampleCsv;
-      byId("error").textContent = "";
-      byId("counts").textContent = "";
-      byId("answer").textContent = "";
-      showResults();
-    }
-
-    // Use the queries in sql/analysis.sql as the examples.
-    function loadExamples(text) {
-      for (const part of text.split(";")) {
-        const match = part.trim().match(/^-- (.+)\n([\s\S]+)$/);
-        if (match) byId("examples").append(new Option(match[1], match[2]));
-      }
-      byId("sql").value = byId("examples").value;
-    }
-
-    try {
-      const { loadPyodide } = await import(PYODIDE + "pyodide.mjs");
-      python = await loadPyodide({ indexURL: PYODIDE });
-      python.FS.mkdirTree("/demo/sql");
-      for (const path of ["pipeline.py", "sql/schema.sql"]) {
-        python.FS.writeFile("/demo/" + path, await getFile(path));
-      }
-      const decoder = new TextDecoder();
-      sampleCsv = decoder.decode(await getFile("data/startups.csv"));
-      loadExamples(decoder.decode(await getFile("sql/analysis.sql")));
-      python.runPython(SETUP);
-
-      byId("csv").value = sampleCsv;
-      byId("run").onclick = runPipeline;
-      byId("reset").onclick = startOver;
-      byId("query").onclick = runQuery;
-      byId("examples").onchange = () => { byId("sql").value = byId("examples").value; };
-      for (const id of ["run", "reset", "query"]) byId(id).disabled = false;
-      byId("status").textContent = "Ready. The results below are from the sample records.";
-      runPipeline();
-      runQuery();
-    } catch (error) {
-      byId("status").textContent = "The demo could not load: " + shortError(error) + ". Refresh the page to try again.";
-    }
-</script>
+    <section class="view" id="sql" hidden>
+      <header class="head"><h1>SQL</h1><p class="mute">Query the database directly</p></header>
+      <div class="body">
+        <select class="wide" id="examples" aria-label="Example queries"></select>
+        <textarea id="sql-text" rows="7" spellcheck="false" aria-label="SQL query"></textarea>
+        <div class="row"><button class="btn main" id="query" disabled>Run query</button></div>
+        <p id="sql-error" class="error" role="alert"></p>
+        <div class="table" id="answer"></div>
+        <p class="mute row">Tables: companies, source_records, review_queue. This page runs the repository's pipeline.py on SQLite in your browser. The repository also supports PostgreSQL.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script type="module" src="app.js"></script>
 </body>
 </html>

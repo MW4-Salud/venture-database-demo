@@ -1,0 +1,37 @@
+record_id,domain,source,name,sector,stage,confidence
+D001,aurora-demo.example,synthetic_catalog,Aurora Demo,Energy,Seed,0.95
+D002,WWW.AURORA-DEMO.EXAMPLE,synthetic_directory,Aurora Demo,Energy,Series A,0.92
+D003,aurora-demo.example,synthetic_notes,Aurora Demo,Fintech,Seed,0.60
+D004,harbor-demo.example,synthetic_catalog,Harbor Demo,Healthcare,Pre-seed,0.96
+D005,https://harbor-demo.example/,synthetic_directory,Harbor Demo,Healthcare,Pre-seed,0.85
+D006,cedar-demo.example,synthetic_catalog,Cedar Demo,,Seed,0.90
+D007,cedar-demo.example,synthetic_directory,Cedar Demo,Software,Seed,0.91
+D008,maple-demo.example,synthetic_directory,Maple Demo,Fintech,Seed,0.55
+D009,birch-demo.example,synthetic_catalog,Birch Demo,Climate,Series A,0.93
+D010,birch-demo.example,synthetic_directory,Birch Demo,Energy,Series A,0.88
+D011,canyon-demo.example,synthetic_catalog,Canyon Demo,Logistics,Series B,0.94
+D012,www.canyon-demo.example,synthetic_notes,Canyon Demo,Logistics,Series B,0.82
+D013,delta-demo.example,synthetic_catalog,Delta Demo,Software,Seed,0.97
+D014,ember-demo.example,synthetic_directory,Ember Demo,Energy,Pre-seed,0.86
+D015,ember-demo.example,synthetic_catalog,Ember Demo,Energy,Seed,0.91
+D016,falcon-demo.example,synthetic_catalog,Falcon Demo,Logistics,Series A,0.92
+D017,glacier-demo.example,synthetic_directory,Glacier Demo,Climate,Seed,0.89
+D018,glacier-demo.example,synthetic_notes,Glacier Demo,Climate,Series A,0.52
+D019,hazel-demo.example,synthetic_catalog,Hazel Demo,Healthcare,Series B,0.95
+D020,hazel-demo.example,synthetic_directory,Hazel Demo,Healthcare,Series B,0.90
+D021,indigo-demo.example,synthetic_catalog,Indigo Demo,Fintech,,0.88
+D022,indigo-demo.example,synthetic_directory,Indigo Demo,Fintech,Series A,0.93
+D023,juniper-demo.example,synthetic_catalog,Juniper Demo,Software,Seed,0.94
+D024,juniper-demo.example,synthetic_directory,Juniper Demo Labs,Software,Seed,0.87
+D025,kestrel-demo.example,synthetic_directory,Kestrel Demo,Software,Series C,0.91
+D026,lagoon-demo.example,synthetic_catalog,Lagoon Demo,Healthcare,Seed,0.96
+D027,meadow-demo.example,synthetic_catalog,Meadow Demo,Climate,Pre-seed,0.90
+D028,meadow-demo.example,synthetic_notes,Meadow Demo,Climate,Pre-seed,0.81
+D029,nimbus-demo.example,synthetic_catalog,Nimbus Demo,Software,Series A,0.95
+D030,orchard-demo.example,synthetic_directory,Orchard Demo,Logistics,Seed,0.84
+D031,prairie-demo.example,synthetic_catalog,Prairie Demo,Fintech,Seed,0.93
+D032,prairie-demo.example,synthetic_directory,Prairie Demo,Software,Seed,0.86
+D033,quartz-demo.example,synthetic_notes,Quartz Demo,Energy,Seed,0.45
+D034,ridge-demo.example,synthetic_catalog,Ridge Demo,Software,Pre-seed,0.92
+D035,summit-demo.example,synthetic_catalog,Summit Demo,Fintech,Series B,0.97
+D036,summit-demo.example,synthetic_directory,Summit Demo,Fintech,Series B,0.90

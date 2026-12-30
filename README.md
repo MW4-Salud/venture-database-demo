@@ -2,6 +2,8 @@
 
 **Live demo: [mw4-salud.github.io/venture-database-demo](https://mw4-salud.github.io/venture-database-demo/)**
 
+The demo page loads `data/dashboard_sample.csv`, a larger set of fictional records.
+
 A small data pipeline that loads startup records from several sources into
 PostgreSQL or SQLite, merges duplicates, and sends conflicting data to a review
 queue instead of overwriting it.
